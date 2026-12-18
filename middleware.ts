@@ -5,7 +5,7 @@ import { runWithAmplifyServerContext } from '@/app/utils/aws/auth/amplifyServerU
 import { checkRateLimit } from '@/app/utils/rateLimiter';
 
 function getRateLimitConfig(pathname: string): { limit: number; windowMs: number } | null {
-  // Exclude GHL webhooks from standard IP rate limits (they carry RSA signature verification)
+  // Exclude GHL webhooks from standard IP rate limits (they carry cryptographic signature verification)
   if (pathname.startsWith('/api/v1/ghl-webhook') || pathname.startsWith('/api/v1/ghl-app-install')) {
     return null;
   }
